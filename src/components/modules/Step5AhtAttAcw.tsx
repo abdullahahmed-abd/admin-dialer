@@ -97,30 +97,30 @@ export const Step5AhtAttAcw: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/30">
+            <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 dark:bg-purple-500/20 dark:text-purple-300 dark:border-purple-500/30">
               STEP 5 — AGENT AHT / ATT / ACW
             </span>
-            <span className="text-xs text-slate-400 font-mono">
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
               Formula: AHT = (Talk + Hold + ACW) ÷ Handled
             </span>
           </div>
-          <h2 className="text-2xl font-extrabold text-white tracking-tight mt-1">
+          <h2 className="text-xl lg:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1.5">
             Average Handle Time & Wrap-up Analytics
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Detailed tracking of Average, Maximum, Minimum AHT and ACW with dedicated Inbound vs Outbound segregation.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           {/* Tab Switcher */}
-          <div className="flex items-center bg-slate-900 border border-slate-800 rounded-xl p-1">
+          <div className="flex items-center bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-0.5">
             {(['Combined', 'Inbound', 'Outbound'] as const).map(tab => (
               <button
                 key={tab}
                 onClick={() => setMetricTab(tab)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  metricTab === tab ? 'bg-purple-600 text-white shadow-md' : 'text-slate-400 hover:text-white'
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                  metricTab === tab ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs' : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
                 {tab} Metrics
@@ -130,7 +130,7 @@ export const Step5AhtAttAcw: React.FC = () => {
 
           <button
             onClick={handleExport}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shadow-md transition-all"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-purple-600 dark:hover:bg-purple-500 text-white text-xs font-semibold shadow-xs transition-all"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export Step 5</span>
@@ -139,96 +139,96 @@ export const Step5AhtAttAcw: React.FC = () => {
       </div>
 
       {/* Formula Explanation Card */}
-      <div className="p-4 rounded-2xl bg-purple-950/30 border border-purple-500/30 flex flex-wrap items-center justify-between gap-4">
+      <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/30 shrink-0">
+          <div className="p-2.5 rounded-xl bg-purple-50 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300 border border-purple-200 dark:border-purple-500/30 shrink-0">
             <Info className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-xs font-bold text-purple-300 uppercase tracking-wider">
+            <span className="text-xs font-bold text-slate-700 dark:text-purple-300 uppercase tracking-wider">
               Mathematical Core Equation
             </span>
-            <p className="text-xs text-slate-200 mt-0.5">
-              <strong className="text-white">AHT = (Talk Time + Hold Time + ACW) ÷ Handled Calls</strong>. 
+            <p className="text-xs text-slate-600 dark:text-slate-200 mt-0.5">
+              <strong className="text-slate-900 dark:text-white">AHT = (Talk Time + Hold Time + ACW) ÷ Handled Calls</strong>. 
               ATT = Average Talk Time. ACW = After-Call Work (Wrap-up duration).
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-4 text-xs font-mono">
-          <div>
+        <div className="flex items-center gap-3 text-xs font-mono">
+          <div className="text-center">
             <span className="text-slate-400 block text-[10px]">Avg ATT</span>
-            <strong className="text-blue-400">{formatDuration(globalAvgAtt)}</strong>
+            <strong className="text-blue-600 dark:text-blue-400">{formatDuration(globalAvgAtt)}</strong>
           </div>
-          <span className="text-slate-600 font-bold">+</span>
-          <div>
+          <span className="text-slate-400 font-bold">+</span>
+          <div className="text-center">
             <span className="text-slate-400 block text-[10px]">Avg Hold</span>
-            <strong className="text-amber-400">{formatDuration(globalAvgHold)}</strong>
+            <strong className="text-amber-600 dark:text-amber-400">{formatDuration(globalAvgHold)}</strong>
           </div>
-          <span className="text-slate-600 font-bold">+</span>
-          <div>
+          <span className="text-slate-400 font-bold">+</span>
+          <div className="text-center">
             <span className="text-slate-400 block text-[10px]">Avg ACW</span>
-            <strong className="text-cyan-400">{formatDuration(globalAvgAcw)}</strong>
+            <strong className="text-indigo-600 dark:text-cyan-400">{formatDuration(globalAvgAcw)}</strong>
           </div>
-          <span className="text-slate-600 font-bold">=</span>
-          <div className="p-2 rounded-xl bg-purple-500/20 border border-purple-500/40">
-            <span className="text-purple-300 block text-[10px] font-bold">Global AHT</span>
-            <strong className="text-white text-sm">{formatDuration(globalAvgAht)}</strong>
+          <span className="text-slate-400 font-bold">=</span>
+          <div className="p-2 rounded-xl bg-purple-50 dark:bg-purple-500/20 border border-purple-200 dark:border-purple-500/40 text-center">
+            <span className="text-purple-700 dark:text-purple-300 block text-[10px] font-bold">Global AHT</span>
+            <strong className="text-purple-900 dark:text-white text-sm">{formatDuration(globalAvgAht)}</strong>
           </div>
         </div>
       </div>
 
       {/* Global Stat Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3.5">
-        <div className="p-4 rounded-2xl bg-slate-900/80 border border-purple-500/30">
-          <span className="text-[10px] uppercase font-bold text-purple-400">Average AHT</span>
-          <div className="text-2xl font-extrabold font-mono text-white mt-1">{formatDuration(globalAvgAht)}</div>
-          <span className="text-[10px] text-slate-400">Target SLA: 04:30</span>
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-500/30 shadow-xs">
+          <span className="text-[10px] uppercase font-bold text-purple-700 dark:text-purple-400">Average AHT</span>
+          <div className="text-2xl font-bold font-mono text-slate-900 dark:text-white mt-1">{formatDuration(globalAvgAht)}</div>
+          <span className="text-[10px] text-slate-500 dark:text-slate-400">Target SLA: 04:30</span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
-          <span className="text-[10px] uppercase font-bold text-rose-400">Max AHT</span>
-          <div className="text-2xl font-extrabold font-mono text-rose-400 mt-1">{formatDuration(maxGlobalAht)}</div>
-          <span className="text-[10px] text-slate-400">Longest handle call</span>
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <span className="text-[10px] uppercase font-bold text-rose-700 dark:text-rose-400">Max AHT</span>
+          <div className="text-2xl font-bold font-mono text-rose-700 dark:text-rose-400 mt-1">{formatDuration(maxGlobalAht)}</div>
+          <span className="text-[10px] text-slate-500 dark:text-slate-400">Longest handle call</span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
-          <span className="text-[10px] uppercase font-bold text-emerald-400">Min AHT</span>
-          <div className="text-2xl font-extrabold font-mono text-emerald-400 mt-1">{formatDuration(minGlobalAht)}</div>
-          <span className="text-[10px] text-slate-400">Quickest resolution</span>
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <span className="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400">Min AHT</span>
+          <div className="text-2xl font-bold font-mono text-emerald-700 dark:text-emerald-400 mt-1">{formatDuration(minGlobalAht)}</div>
+          <span className="text-[10px] text-slate-500 dark:text-slate-400">Quickest resolution</span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
-          <span className="text-[10px] uppercase font-bold text-cyan-400">Average ACW</span>
-          <div className="text-2xl font-extrabold font-mono text-cyan-400 mt-1">{formatDuration(globalAvgAcw)}</div>
-          <span className="text-[10px] text-slate-400">Wrap-up avg</span>
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <span className="text-[10px] uppercase font-bold text-blue-700 dark:text-cyan-400">Average ACW</span>
+          <div className="text-2xl font-bold font-mono text-blue-700 dark:text-cyan-400 mt-1">{formatDuration(globalAvgAcw)}</div>
+          <span className="text-[10px] text-slate-500 dark:text-slate-400">Wrap-up avg</span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
-          <span className="text-[10px] uppercase font-bold text-rose-400">Max ACW</span>
-          <div className="text-2xl font-extrabold font-mono text-rose-300 mt-1">{formatDuration(maxGlobalAcw)}</div>
-          <span className="text-[10px] text-slate-400">Max wrap-up delay</span>
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <span className="text-[10px] uppercase font-bold text-rose-700 dark:text-rose-400">Max ACW</span>
+          <div className="text-2xl font-bold font-mono text-rose-700 dark:text-rose-300 mt-1">{formatDuration(maxGlobalAcw)}</div>
+          <span className="text-[10px] text-slate-500 dark:text-slate-400">Max wrap-up delay</span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
-          <span className="text-[10px] uppercase font-bold text-emerald-400">Total Talk Time</span>
-          <div className="text-xl font-extrabold font-mono text-emerald-400 mt-1">{formatSecondsToWords(globalTotalTalk)}</div>
-          <span className="text-[10px] text-slate-400">Accumulated call time</span>
+        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs">
+          <span className="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400">Total Talk Time</span>
+          <div className="text-xl font-bold font-mono text-emerald-700 dark:text-emerald-400 mt-1">{formatSecondsToWords(globalTotalTalk)}</div>
+          <span className="text-[10px] text-slate-500 dark:text-slate-400">Accumulated call time</span>
         </div>
       </div>
 
       {/* Agent Level Table */}
-      <div className="rounded-2xl bg-slate-900/80 border border-slate-800 overflow-hidden shadow-xl">
+      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-800 bg-slate-950/70 text-slate-400 uppercase text-[10px] tracking-wider font-bold">
+              <tr className="border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/70 text-slate-400 dark:text-slate-500 uppercase text-[10px] tracking-wider font-bold">
                 <th className="py-3 px-4">Agent Name</th>
                 <th className="py-3 px-3 text-center">Handled Calls</th>
                 <th className="py-3 px-3 text-center">Avg ATT (Talk)</th>
                 <th className="py-3 px-3 text-center">Avg Hold</th>
                 <th className="py-3 px-3 text-center">Avg ACW</th>
-                <th className="py-3 px-3 text-center bg-purple-500/10 text-purple-300">Avg AHT</th>
+                <th className="py-3 px-3 text-center bg-purple-50 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300">Avg AHT</th>
                 <th className="py-3 px-3 text-center">Max AHT</th>
                 <th className="py-3 px-3 text-center">Min AHT</th>
                 <th className="py-3 px-3 text-center">Total Talk</th>
@@ -236,38 +236,38 @@ export const Step5AhtAttAcw: React.FC = () => {
                 <th className="py-3 px-4 text-right">Total Hold</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 font-mono text-[11px]">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-mono text-[11px]">
               {agentMetrics.map(agent => (
-                <tr key={agent.id} className="hover:bg-slate-800/40 transition-colors">
-                  <td className="py-3.5 px-4 font-sans font-bold text-white flex items-center gap-2.5">
+                <tr key={agent.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                  <td className="py-3.5 px-4 font-sans font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
                     <img
                       src={agent.avatar}
                       alt={agent.name}
-                      className="w-7 h-7 rounded-lg object-cover"
+                      className="w-7 h-7 rounded-lg object-cover border border-slate-200 dark:border-slate-700"
                     />
                     <div>
                       <div>{agent.name}</div>
-                      <span className="text-[10px] text-slate-400 font-mono font-normal">{agent.agentId}</span>
+                      <span className="text-[10px] text-slate-500 font-mono font-normal">{agent.agentId}</span>
                     </div>
                   </td>
 
-                  <td className="py-3.5 px-3 text-center text-slate-200 font-bold">{agent.currentHandled}</td>
-                  <td className="py-3.5 px-3 text-center text-blue-300">{formatDuration(agent.avgAtt)}</td>
-                  <td className="py-3.5 px-3 text-center text-amber-300">{formatDuration(agent.avgHold)}</td>
-                  <td className="py-3.5 px-3 text-center text-cyan-300">{formatDuration(agent.avgAcw)}</td>
+                  <td className="py-3.5 px-3 text-center text-slate-800 dark:text-slate-200 font-bold">{agent.currentHandled}</td>
+                  <td className="py-3.5 px-3 text-center text-blue-700 dark:text-blue-300">{formatDuration(agent.avgAtt)}</td>
+                  <td className="py-3.5 px-3 text-center text-amber-700 dark:text-amber-300">{formatDuration(agent.avgHold)}</td>
+                  <td className="py-3.5 px-3 text-center text-indigo-700 dark:text-cyan-300">{formatDuration(agent.avgAcw)}</td>
 
                   {/* Calculated AHT Highlight */}
-                  <td className="py-3.5 px-3 text-center bg-purple-500/10 font-bold text-white text-xs">
-                    <span className="px-2 py-0.5 rounded bg-purple-500/20 border border-purple-500/30">
+                  <td className="py-3.5 px-3 text-center bg-purple-50/50 dark:bg-purple-500/10 font-bold text-purple-900 dark:text-white text-xs">
+                    <span className="px-2 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-500/20 dark:text-purple-300 border border-purple-200 dark:border-purple-500/30">
                       {formatDuration(agent.aht)}
                     </span>
                   </td>
 
-                  <td className="py-3.5 px-3 text-center text-rose-300">{formatDuration(agent.maxAht)}</td>
-                  <td className="py-3.5 px-3 text-center text-emerald-300">{formatDuration(agent.minAht)}</td>
-                  <td className="py-3.5 px-3 text-center text-slate-300 font-sans">{formatSecondsToWords(agent.totalTalk)}</td>
-                  <td className="py-3.5 px-3 text-center text-slate-300 font-sans">{formatSecondsToWords(agent.totalAcw)}</td>
-                  <td className="py-3.5 px-4 text-right text-slate-300 font-sans">{formatSecondsToWords(agent.totalHold)}</td>
+                  <td className="py-3.5 px-3 text-center text-rose-700 dark:text-rose-300">{formatDuration(agent.maxAht)}</td>
+                  <td className="py-3.5 px-3 text-center text-emerald-700 dark:text-emerald-300">{formatDuration(agent.minAht)}</td>
+                  <td className="py-3.5 px-3 text-center text-slate-600 dark:text-slate-300 font-sans">{formatSecondsToWords(agent.totalTalk)}</td>
+                  <td className="py-3.5 px-3 text-center text-slate-600 dark:text-slate-300 font-sans">{formatSecondsToWords(agent.totalAcw)}</td>
+                  <td className="py-3.5 px-4 text-right text-slate-600 dark:text-slate-300 font-sans">{formatSecondsToWords(agent.totalHold)}</td>
                 </tr>
               ))}
             </tbody>

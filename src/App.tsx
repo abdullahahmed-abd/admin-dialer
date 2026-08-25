@@ -79,7 +79,7 @@ const MainContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0F19] text-slate-100 flex flex-col font-sans transition-colors">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-800 dark:bg-[#0B0F19] dark:text-slate-100 flex flex-col font-sans transition-colors">
       <Header />
 
       <div className="flex-1 flex overflow-hidden">

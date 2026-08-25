@@ -61,38 +61,38 @@ export const Step3LiveMonitoring: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+            <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30">
               STEP 3 — AGENT-WISE LIVE MONITORING
             </span>
-            <span className="text-xs font-mono text-emerald-400 flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+            <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-ping" />
               Real-Time WebSocket Stream
             </span>
           </div>
-          <h2 className="text-2xl font-extrabold text-white tracking-tight mt-1">
+          <h2 className="text-xl lg:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1.5">
             Real-Time 8-State Floor Monitoring
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Instant visibility into Available, Ringing, On Call, ACW, Paused, Break, Offline, and Wrap-up states with live duration tickers.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           {/* Quick Action: Inject Call */}
           <button
             onClick={() => triggerSimulatedCall('Inbound')}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md transition-all active:scale-95"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs font-semibold shadow-xs transition-all active:scale-95"
           >
             <PhoneCall className="w-3.5 h-3.5" />
             <span>Simulate Incoming Call</span>
           </button>
 
           {/* Grid / Table Toggle */}
-          <div className="flex items-center bg-slate-900 border border-slate-800 rounded-xl p-1">
+          <div className="flex items-center bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-0.5">
             <button
               onClick={() => setViewMode('grid')}
               className={`p-1.5 rounded-lg transition-colors ${
-                viewMode === 'grid' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+                viewMode === 'grid' ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs' : 'text-slate-500 hover:text-slate-900'
               }`}
               title="Grid View"
             >
@@ -101,7 +101,7 @@ export const Step3LiveMonitoring: React.FC = () => {
             <button
               onClick={() => setViewMode('table')}
               className={`p-1.5 rounded-lg transition-colors ${
-                viewMode === 'table' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+                viewMode === 'table' ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs' : 'text-slate-500 hover:text-slate-900'
               }`}
               title="Table View"
             >
@@ -112,7 +112,7 @@ export const Step3LiveMonitoring: React.FC = () => {
       </div>
 
       {/* Filter Tabs Bar */}
-      <div className="p-3 rounded-2xl bg-slate-900/80 border border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+      <div className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-3">
         {/* Status Pills */}
         <div className="flex flex-wrap items-center gap-1.5">
           {STATUS_FILTERS.map(status => {
@@ -126,16 +126,16 @@ export const Step3LiveMonitoring: React.FC = () => {
               <button
                 key={status}
                 onClick={() => setActiveStatusFilter(status)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 ${
                   isActive
-                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                    : 'bg-slate-950/60 text-slate-400 hover:text-slate-200 border border-slate-800/80 hover:bg-slate-800/60'
+                    ? 'bg-slate-900 text-white dark:bg-blue-600 shadow-xs'
+                    : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 hover:text-slate-900 hover:bg-slate-200/80 border border-slate-200/80 dark:border-slate-700'
                 }`}
               >
                 <span>{status}</span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono font-extrabold ${
-                    isActive ? 'bg-indigo-800 text-white' : 'bg-slate-800 text-slate-400'
+                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono font-bold ${
+                    isActive ? 'bg-slate-800 text-white dark:bg-blue-800' : 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                   }`}
                 >
                   {count}
@@ -147,13 +147,13 @@ export const Step3LiveMonitoring: React.FC = () => {
 
         {/* Search */}
         <div className="relative min-w-[200px]">
-          <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-2.5" />
+          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
           <input
             type="text"
             placeholder="Search agents..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
+            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-blue-500"
           />
         </div>
       </div>
@@ -172,49 +172,49 @@ export const Step3LiveMonitoring: React.FC = () => {
             return (
               <div
                 key={agent.id}
-                className={`relative rounded-2xl p-5 border backdrop-blur-xl transition-all duration-300 shadow-lg flex flex-col justify-between ${
+                className={`relative rounded-2xl p-4.5 border transition-all duration-200 shadow-xs hover:shadow-md flex flex-col justify-between ${
                   isLiveCall
-                    ? 'bg-gradient-to-b from-blue-950/40 via-slate-900 to-slate-900 border-blue-500/40 shadow-blue-950/20'
+                    ? 'bg-white dark:bg-slate-900 border-blue-300 dark:border-blue-500/40 ring-1 ring-blue-500/10'
                     : isPaused
-                    ? 'bg-gradient-to-b from-orange-950/40 via-slate-900 to-slate-900 border-orange-500/40 shadow-orange-950/20'
+                    ? 'bg-white dark:bg-slate-900 border-amber-300 dark:border-amber-500/40'
                     : isAcw
-                    ? 'bg-gradient-to-b from-purple-950/40 via-slate-900 to-slate-900 border-purple-500/40 shadow-purple-950/20'
-                    : 'bg-slate-900/80 border-slate-800/80 shadow-slate-950/40'
+                    ? 'bg-white dark:bg-slate-900 border-indigo-200 dark:border-purple-500/40'
+                    : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800/80'
                 }`}
               >
                 <div>
                   {/* Top Bar: Profile & Status */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="relative">
+                      <div className="relative shrink-0">
                         <img
                           src={agent.avatar}
                           alt={agent.name}
-                          className="w-11 h-11 rounded-xl object-cover border border-slate-700"
+                          className="w-10 h-10 rounded-xl object-cover border border-slate-200 dark:border-slate-700"
                         />
                         <span
-                          className={`absolute -bottom-1 -right-1 w-3 h-3 rounded-full border-2 border-slate-900 ${
+                          className={`absolute -bottom-1 -right-1 w-3 h-3 rounded-full border-2 border-white dark:border-slate-900 ${
                             agent.currentStatus === 'Available'
-                              ? 'bg-emerald-400'
+                              ? 'bg-emerald-500'
                               : isLiveCall
-                              ? 'bg-blue-400 animate-ping'
+                              ? 'bg-blue-500 animate-ping'
                               : isPaused
-                              ? 'bg-orange-400'
+                              ? 'bg-amber-500'
                               : isAcw
-                              ? 'bg-purple-400'
-                              : 'bg-slate-500'
+                              ? 'bg-indigo-500'
+                              : 'bg-slate-400'
                           }`}
                         />
                       </div>
                       <div>
-                        <h3 className="font-extrabold text-white text-sm tracking-tight">
+                        <h3 className="font-bold text-slate-900 dark:text-white text-sm tracking-tight">
                           {agent.name}
                         </h3>
                         <div className="flex items-center gap-1.5 mt-0.5">
-                          <span className="font-mono text-[10px] text-indigo-300 font-bold bg-indigo-500/20 px-1.5 py-0.2 rounded border border-indigo-500/30">
+                          <span className="font-mono text-[10px] text-blue-700 dark:text-indigo-300 font-bold bg-blue-50 dark:bg-indigo-500/20 px-1.5 py-0.2 rounded border border-blue-200 dark:border-indigo-500/30">
                             {agent.agentId}
                           </span>
-                          <span className="font-mono text-[10px] text-slate-400">
+                          <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
                             {agent.sipExtension}
                           </span>
                         </div>
@@ -225,50 +225,50 @@ export const Step3LiveMonitoring: React.FC = () => {
                   </div>
 
                   {/* Campaign & Queue */}
-                  <div className="mt-3.5 space-y-1 text-xs">
-                    <div className="text-slate-300 font-medium truncate">
-                      <span className="text-slate-500">Camp:</span> {agent.assignedCampaign}
+                  <div className="mt-3 space-y-0.5 text-xs">
+                    <div className="text-slate-700 dark:text-slate-300 font-medium truncate">
+                      <span className="text-slate-400">Camp:</span> {agent.assignedCampaign}
                     </div>
-                    <div className="text-slate-400 text-[11px] truncate">
-                      <span className="text-slate-500">Queue:</span> {agent.assignedQueue}
+                    <div className="text-slate-500 dark:text-slate-400 text-[11px] truncate">
+                      <span className="text-slate-400">Queue:</span> {agent.assignedQueue}
                     </div>
                   </div>
 
                   {/* Active Context Box (Customer / Call Duration / Break Type / ACW) */}
-                  <div className="mt-3.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-2">
+                  <div className="mt-3 p-3 rounded-xl bg-slate-50/80 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800/80 space-y-1.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-400 flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-indigo-400" />
+                      <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-blue-600 dark:text-indigo-400" />
                         <span>Duration in State</span>
                       </span>
-                      <span className="font-mono font-extrabold text-white text-sm">
+                      <span className="font-mono font-bold text-slate-900 dark:text-white text-sm">
                         {formatDuration(agent.statusDurationSeconds)}
                       </span>
                     </div>
 
                     {isLiveCall && (
-                      <div className="pt-2 border-t border-slate-800/80 text-xs">
+                      <div className="pt-1.5 border-t border-slate-200/60 dark:border-slate-800/80 text-xs">
                         <div className="flex items-center justify-between">
-                          <span className="text-slate-400">Customer:</span>
-                          <span className="font-mono font-bold text-blue-300">
+                          <span className="text-slate-500 dark:text-slate-400">Customer:</span>
+                          <span className="font-mono font-bold text-blue-700 dark:text-blue-300">
                             {agent.currentCustomerNumber || '+1 (415) 890-2341'}
                           </span>
                         </div>
-                        <div className="flex items-center justify-between text-[11px] mt-0.5 text-slate-400">
+                        <div className="flex items-center justify-between text-[11px] mt-0.5 text-slate-500 dark:text-slate-400">
                           <span>Call ID:</span>
-                          <span className="font-mono text-slate-300">{agent.currentCallId || 'CALL-ACTIVE'}</span>
+                          <span className="font-mono text-slate-700 dark:text-slate-300">{agent.currentCallId || 'CALL-ACTIVE'}</span>
                         </div>
                       </div>
                     )}
 
                     {isPaused && (
-                      <div className="pt-2 border-t border-slate-800/80 text-xs flex items-center justify-between text-amber-300 font-semibold">
+                      <div className="pt-1.5 border-t border-slate-200/60 dark:border-slate-800/80 text-xs flex items-center justify-between text-amber-800 dark:text-amber-300 font-semibold">
                         <span className="flex items-center gap-1">
                           <Coffee className="w-3.5 h-3.5" />
                           <span>Type: {agent.currentBreakType || 'Tea'} Break</span>
                         </span>
                         {agent.statusDurationSeconds > 600 && (
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30 animate-pulse">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-500/20 dark:text-rose-400">
                             Overdue
                           </span>
                         )}
@@ -276,20 +276,20 @@ export const Step3LiveMonitoring: React.FC = () => {
                     )}
 
                     {isAcw && (
-                      <div className="pt-2 border-t border-slate-800/80 text-xs flex items-center justify-between text-purple-300 font-semibold">
+                      <div className="pt-1.5 border-t border-slate-200/60 dark:border-slate-800/80 text-xs flex items-center justify-between text-indigo-700 dark:text-purple-300 font-semibold">
                         <span>Wrap-up / CRM Logging</span>
-                        <span className="font-mono text-purple-400">Step 6 Active</span>
+                        <span className="font-mono text-indigo-600 dark:text-purple-400">Step 6 Active</span>
                       </div>
                     )}
                   </div>
                 </div>
 
                 {/* Card Action Shortcuts */}
-                <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+                <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                   {isLiveCall ? (
                     <button
                       onClick={() => openSupervisorModal(agent, matchingCall)}
-                      className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md shadow-indigo-600/30 transition-all active:scale-95"
+                      className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs font-semibold shadow-xs transition-all active:scale-95"
                     >
                       <Headphones className="w-3.5 h-3.5" />
                       <span>Supervisor Console</span>
@@ -297,16 +297,16 @@ export const Step3LiveMonitoring: React.FC = () => {
                   ) : isPaused ? (
                     <button
                       onClick={() => forceResumeAgent(agent.id)}
-                      className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold transition-all"
+                      className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-xs transition-all"
                     >
                       <span>Force Resume</span>
                     </button>
                   ) : (
                     <button
                       onClick={() => openSupervisorModal(agent)}
-                      className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition-colors"
+                      className="w-full flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold border border-slate-200 dark:border-slate-700 transition-colors"
                     >
-                      <User className="w-3.5 h-3.5 text-slate-400" />
+                      <User className="w-3.5 h-3.5 text-slate-500" />
                       <span>Agent Channel</span>
                     </button>
                   )}
@@ -317,11 +317,11 @@ export const Step3LiveMonitoring: React.FC = () => {
         </div>
       ) : (
         /* VIEW: TABLE MODE */
-        <div className="rounded-2xl bg-slate-900/80 border border-slate-800/80 overflow-hidden shadow-xl">
+        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-800 bg-slate-950/70 text-slate-400 uppercase text-[10px] tracking-wider font-bold">
+                <tr className="border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/70 text-slate-400 dark:text-slate-500 uppercase text-[10px] tracking-wider font-bold">
                   <th className="py-3 px-4">Agent Name</th>
                   <th className="py-3 px-3">Live Status</th>
                   <th className="py-3 px-3">Status Duration</th>
@@ -331,18 +331,18 @@ export const Step3LiveMonitoring: React.FC = () => {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
                 {filteredAgents.map(agent => (
-                  <tr key={agent.id} className="hover:bg-slate-800/40 transition-colors">
-                    <td className="py-3.5 px-4 font-bold text-white flex items-center gap-3">
+                  <tr key={agent.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                    <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-white flex items-center gap-3">
                       <img
                         src={agent.avatar}
                         alt={agent.name}
-                        className="w-8 h-8 rounded-lg object-cover"
+                        className="w-8 h-8 rounded-lg object-cover border border-slate-200"
                       />
                       <div>
                         <div>{agent.name}</div>
-                        <span className="text-[10px] text-slate-400 font-mono">
+                        <span className="text-[10px] text-slate-500 font-mono font-normal">
                           {agent.agentId} • {agent.sipExtension}
                         </span>
                       </div>
@@ -350,31 +350,31 @@ export const Step3LiveMonitoring: React.FC = () => {
                     <td className="py-3.5 px-3">
                       <Badge status={agent.currentStatus} size="sm" />
                     </td>
-                    <td className="py-3.5 px-3 font-mono font-bold text-white">
+                    <td className="py-3.5 px-3 font-mono font-bold text-slate-900 dark:text-white">
                       {formatDuration(agent.statusDurationSeconds)}
                     </td>
-                    <td className="py-3.5 px-3 text-slate-300">{agent.assignedCampaign}</td>
+                    <td className="py-3.5 px-3 text-slate-700 dark:text-slate-300">{agent.assignedCampaign}</td>
                     <td className="py-3.5 px-3 font-mono">
                       {agent.currentCustomerNumber ? (
                         <div>
-                          <div className="text-blue-400 font-bold">{agent.currentCustomerNumber}</div>
-                          <div className="text-[10px] text-slate-500">{agent.currentCallId}</div>
+                          <div className="text-blue-700 dark:text-blue-400 font-bold">{agent.currentCustomerNumber}</div>
+                          <div className="text-[10px] text-slate-400">{agent.currentCallId}</div>
                         </div>
                       ) : (
-                        <span className="text-slate-500">None</span>
+                        <span className="text-slate-400">None</span>
                       )}
                     </td>
                     <td className="py-3.5 px-3">
                       {agent.currentStatus === 'ACW' ? (
-                        <span className="text-purple-400 font-bold">Active Wrap-up</span>
+                        <span className="text-indigo-700 dark:text-purple-400 font-semibold">Active Wrap-up</span>
                       ) : (
-                        <span className="text-slate-500">Idle</span>
+                        <span className="text-slate-400">Idle</span>
                       )}
                     </td>
                     <td className="py-3.5 px-4 text-right">
                       <button
                         onClick={() => openSupervisorModal(agent)}
-                        className="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px]"
+                        className="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-semibold text-[11px] shadow-xs"
                       >
                         Supervise
                       </button>

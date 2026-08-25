@@ -127,9 +127,18 @@ export const DialerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [simulationRunning, setSimulationRunning] = useState<boolean>(true);
   const [simulationSpeed, setSimulationSpeed] = useState<number>(1);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
   const [selectedTab, setSelectedTab] = useState<string>('step-1');
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
+
+  // Synchronize documentElement dark mode class on mount and whenever theme changes
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [theme]);
 
   const [telephonyMetrics, setTelephonyMetrics] = useState<TelephonyMetrics>({
     serverLatencyMs: 24,
@@ -162,15 +171,7 @@ export const DialerProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setTheme(prev => {
-      const next = prev === 'dark' ? 'light' : 'dark';
-      if (next === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-      return next;
-    });
+    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
   const toggleSound = useCallback(() => {

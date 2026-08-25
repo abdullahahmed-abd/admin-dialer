@@ -54,60 +54,58 @@ export const Header: React.FC = () => {
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 bg-slate-900/90 dark:bg-slate-950/90 backdrop-blur-xl border-b border-slate-800/80 px-4 lg:px-6 py-3 transition-colors">
+    <header className="sticky top-0 z-30 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 px-4 lg:px-6 py-2.5 transition-colors">
       <div className="flex items-center justify-between gap-4">
         {/* Left: Brand & Telephony Live Health */}
         <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-cyan-400 p-0.5 shadow-lg shadow-indigo-500/20">
-              <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-                <PhoneCall className="w-5 h-5 text-indigo-400 animate-pulse-slow" />
-              </div>
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-slate-900 dark:bg-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
+              <PhoneCall className="w-4 h-4 text-white" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-extrabold text-white tracking-tight">
-                  TELECONNECT <span className="text-indigo-400 font-mono">DIALER</span>
+                <h1 className="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight">
+                  TELECONNECT <span className="text-blue-600 dark:text-blue-400 font-mono">DIALER</span>
                 </h1>
-                <span className="text-[10px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                   Admin v2.4
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 hidden sm:block">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">
                 Unified Telephony, Agent Management & Real-Time Monitoring
               </p>
             </div>
           </div>
 
           {/* Telephony Status Pill */}
-          <div className="hidden xl:flex items-center gap-3 pl-4 border-l border-slate-800">
-            <div className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
-              <span className="text-xs font-semibold text-emerald-400">SIP Active</span>
-              <span className="text-[11px] font-mono text-slate-400">
+          <div className="hidden xl:flex items-center gap-3 pl-4 border-l border-slate-200 dark:border-slate-800">
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-ping shrink-0" />
+              <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">SIP Active</span>
+              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
                 ({telephonyMetrics.serverLatencyMs}ms)
               </span>
             </div>
-            <div className="text-xs text-slate-400 font-mono">
-              Trunks: <span className="text-white font-bold">{telephonyMetrics.activeSipTrunks}/{telephonyMetrics.totalSipTrunks}</span>
+            <div className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+              Trunks: <span className="text-slate-900 dark:text-white font-bold">{telephonyMetrics.activeSipTrunks}/{telephonyMetrics.totalSipTrunks}</span>
             </div>
           </div>
         </div>
 
         {/* Center: Live Simulator Control Bar */}
-        <div className="hidden lg:flex items-center gap-2 bg-slate-900/90 border border-slate-700/60 rounded-xl px-3 py-1.5 shadow-inner">
-          <div className="flex items-center gap-1.5 text-xs text-slate-400 font-semibold mr-1">
-            <Zap className="w-3.5 h-3.5 text-amber-400" />
+        <div className="hidden lg:flex items-center gap-2 bg-slate-100/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 rounded-xl px-2.5 py-1 shadow-xs">
+          <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400 font-semibold mr-1">
+            <Zap className="w-3.5 h-3.5 text-amber-500" />
             <span>Simulator:</span>
           </div>
 
           {/* Simulation Toggle */}
           <button
             onClick={toggleSimulation}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
               simulationRunning
-                ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/40'
-                : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
+                ? 'bg-slate-900 text-white dark:bg-blue-600 shadow-xs'
+                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50'
             }`}
             title="Start/Pause Real-Time Simulation Engine"
           >
@@ -116,15 +114,15 @@ export const Header: React.FC = () => {
           </button>
 
           {/* Simulation Speed */}
-          <div className="flex items-center bg-slate-800/80 rounded-lg p-0.5 border border-slate-700/50">
+          <div className="flex items-center bg-white dark:bg-slate-800 rounded-lg p-0.5 border border-slate-200/80 dark:border-slate-700">
             {[1, 2, 5].map(speed => (
               <button
                 key={speed}
                 onClick={() => setSimulationSpeed(speed)}
-                className={`px-2 py-0.5 text-[11px] font-mono font-bold rounded ${
+                className={`px-2 py-0.5 text-[11px] font-mono font-bold rounded transition-colors ${
                   simulationSpeed === speed
-                    ? 'bg-indigo-500 text-white'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-slate-900 text-white dark:bg-blue-600 shadow-xs'
+                    : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {speed}x
@@ -132,63 +130,63 @@ export const Header: React.FC = () => {
             ))}
           </div>
 
-          <div className="h-4 w-px bg-slate-700 mx-1" />
+          <div className="h-4 w-px bg-slate-200 dark:bg-slate-700 mx-1" />
 
           {/* Instant Trigger Buttons */}
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1.5">
             <button
               onClick={() => triggerSimulatedCall('Inbound')}
-              className="flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 border border-emerald-500/30 transition-colors"
+              className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shadow-xs transition-colors"
               title="Inject Simulated Inbound Call"
             >
-              <PhoneCall className="w-3 h-3" />
+              <PhoneCall className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
               <span>+ Inbound</span>
             </button>
 
             <button
               onClick={() => triggerSimulatedCall('Outbound')}
-              className="flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold bg-blue-500/20 text-blue-300 hover:bg-blue-500/30 border border-blue-500/30 transition-colors"
+              className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shadow-xs transition-colors"
               title="Inject Simulated Outbound Call"
             >
-              <PhoneForwarded className="w-3 h-3" />
+              <PhoneForwarded className="w-3 h-3 text-blue-600 dark:text-blue-400" />
               <span>+ Outbound</span>
             </button>
 
             <button
               onClick={() => triggerSimulatedBreak(undefined, 'Tea')}
-              className="flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 border border-amber-500/30 transition-colors"
+              className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shadow-xs transition-colors"
               title="Put Available Agent on Break"
             >
-              <Coffee className="w-3 h-3" />
+              <Coffee className="w-3 h-3 text-amber-600 dark:text-amber-400" />
               <span>Break</span>
             </button>
 
             <button
               onClick={() => triggerSystemIssue()}
-              className="flex items-center gap-1 px-2 py-1 rounded text-[11px] font-semibold bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 border border-rose-500/30 transition-colors"
+              className="flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shadow-xs transition-colors"
               title="Trigger Telephony Anomaly"
             >
-              <ShieldAlert className="w-3 h-3" />
+              <ShieldAlert className="w-3 h-3 text-rose-600 dark:text-rose-400" />
               <span>Sim Anomaly</span>
             </button>
           </div>
         </div>
 
         {/* Right: Clock, Sound, Theme, Notifications & User */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           {/* Live Clock */}
-          <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/60 font-mono text-xs font-semibold text-slate-200">
-            <Activity className="w-3.5 h-3.5 text-indigo-400 animate-pulse" />
+          <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 font-mono text-xs font-semibold text-slate-700 dark:text-slate-200">
+            <Activity className="w-3.5 h-3.5 text-blue-600 dark:text-indigo-400 animate-pulse" />
             <span>{currentTime}</span>
           </div>
 
           {/* Sound Toggle */}
           <button
             onClick={toggleSound}
-            className={`p-2 rounded-xl border transition-all ${
+            className={`p-1.5 rounded-xl border transition-all ${
               soundEnabled
-                ? 'bg-slate-800/80 border-slate-700 text-indigo-400 hover:bg-slate-700'
-                : 'bg-slate-800/40 border-slate-800 text-slate-500 hover:text-slate-300'
+                ? 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-blue-600 dark:text-indigo-400 hover:bg-slate-200/80'
+                : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 text-slate-400 hover:text-slate-600'
             }`}
             title={soundEnabled ? 'Mute Alert Sounds' : 'Unmute Alert Sounds'}
           >
@@ -198,17 +196,17 @@ export const Header: React.FC = () => {
           {/* Dark / Light Toggle */}
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 transition-all"
+            className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200/80 transition-all"
             title="Toggle Dark/Light Mode"
           >
-            {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-400" />}
+            {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
           </button>
 
           {/* Notifications Dropdown */}
           <div className="relative">
             <button
               onClick={() => setShowNotifications(prev => !prev)}
-              className="relative p-2 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700 transition-all"
+              className="relative p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200/80 transition-all"
               title="System Alerts & Live Events"
             >
               <Bell className="w-4 h-4" />
@@ -221,20 +219,20 @@ export const Header: React.FC = () => {
 
             {/* Notification Drawer Popover */}
             {showNotifications && (
-              <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl shadow-black/80 z-50 p-4 animate-scale-up">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+              <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 shadow-2xl z-50 p-4 animate-scale-up">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center gap-2">
-                    <Bell className="w-4 h-4 text-indigo-400" />
-                    <span className="text-sm font-bold text-white">Live Event Notifications</span>
+                    <Bell className="w-4 h-4 text-blue-600 dark:text-indigo-400" />
+                    <span className="text-sm font-bold text-slate-900 dark:text-white">Live Event Notifications</span>
                   </div>
-                  <span className="text-xs text-slate-400 font-mono">
+                  <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
                     {notifications.length} Events
                   </span>
                 </div>
 
                 <div className="mt-3 space-y-2.5 max-h-72 overflow-y-auto custom-scrollbar">
                   {notifications.length === 0 ? (
-                    <div className="py-8 text-center text-xs text-slate-500">
+                    <div className="py-8 text-center text-xs text-slate-400">
                       No active alerts or events
                     </div>
                   ) : (
@@ -243,31 +241,31 @@ export const Header: React.FC = () => {
                         key={notif.id}
                         className={`p-3 rounded-xl border flex items-start justify-between gap-3 text-xs transition-all ${
                           notif.type === 'error' || notif.type === 'warning'
-                            ? 'bg-rose-500/10 border-rose-500/30 text-rose-200'
+                            ? 'bg-rose-50 dark:bg-rose-500/10 border-rose-200 dark:border-rose-500/30 text-rose-800 dark:text-rose-200'
                             : notif.type === 'success'
-                            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
-                            : 'bg-slate-800/80 border-slate-700/60 text-slate-200'
+                            ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-200'
+                            : 'bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700/60 text-slate-800 dark:text-slate-200'
                         }`}
                       >
                         <div className="flex items-start gap-2 min-w-0">
                           {notif.type === 'error' || notif.type === 'warning' ? (
-                            <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                            <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                           ) : notif.type === 'success' ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                           ) : (
-                            <Info className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
+                            <Info className="w-4 h-4 text-blue-600 dark:text-indigo-400 shrink-0 mt-0.5" />
                           )}
                           <div className="min-w-0">
-                            <p className="font-bold text-white truncate">{notif.title}</p>
-                            <p className="text-[11px] text-slate-400 mt-0.5 line-clamp-2">{notif.message}</p>
-                            <span className="text-[9px] font-mono text-slate-500 mt-1 block">
+                            <p className="font-bold text-slate-900 dark:text-white truncate">{notif.title}</p>
+                            <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 line-clamp-2">{notif.message}</p>
+                            <span className="text-[9px] font-mono text-slate-400 dark:text-slate-500 mt-1 block">
                               {notif.timestamp}
                             </span>
                           </div>
                         </div>
                         <button
                           onClick={() => removeNotification(notif.id)}
-                          className="text-slate-500 hover:text-white shrink-0 p-1"
+                          className="text-slate-400 hover:text-slate-700 dark:hover:text-white shrink-0 p-1"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
@@ -280,8 +278,8 @@ export const Header: React.FC = () => {
           </div>
 
           {/* User Profile Badge */}
-          <div className="flex items-center gap-2.5 pl-2 border-l border-slate-800">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 p-0.5">
+          <div className="flex items-center gap-2.5 pl-2 border-l border-slate-200 dark:border-slate-800">
+            <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-700 p-0.5 overflow-hidden">
               <img
                 src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"
                 alt="Admin"
@@ -289,8 +287,8 @@ export const Header: React.FC = () => {
               />
             </div>
             <div className="hidden xl:block text-left">
-              <div className="text-xs font-bold text-white leading-tight">Admin Director</div>
-              <div className="text-[10px] text-emerald-400 font-semibold">Super Administrator</div>
+              <div className="text-xs font-bold text-slate-900 dark:text-white leading-tight">Admin Director</div>
+              <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">Super Administrator</div>
             </div>
           </div>
         </div>

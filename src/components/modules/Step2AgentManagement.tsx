@@ -150,24 +150,24 @@ export const Step2AgentManagement: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+            <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 dark:bg-indigo-500/20 dark:text-indigo-300 dark:border-indigo-500/30">
               STEP 2 — AGENT MANAGEMENT
             </span>
-            <span className="text-xs text-slate-400 font-mono">
+            <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
               Total: {agents.length} Registered
             </span>
           </div>
-          <h2 className="text-2xl font-extrabold text-white tracking-tight mt-1">
+          <h2 className="text-xl lg:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1.5">
             Agent Roster, Roles & Telephony Routing
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Admin controls for adding agents, assigning SIP extensions, shifts, campaigns, queues, and password management.
           </p>
         </div>
 
         <button
           onClick={openAddModal}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-lg shadow-indigo-600/30 transition-all active:scale-95"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs font-semibold shadow-xs transition-all active:scale-95"
         >
           <UserPlus className="w-4 h-4" />
           <span>Add New Agent</span>
@@ -175,26 +175,26 @@ export const Step2AgentManagement: React.FC = () => {
       </div>
 
       {/* Search & Filters */}
-      <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
+      <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-wrap items-center justify-between gap-3">
         <div className="relative flex-1 min-w-[240px]">
-          <Search className="w-4 h-4 text-slate-500 absolute left-3 top-3" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
           <input
             type="text"
             placeholder="Search by Agent Name, ID, SIP (e.g. AGT-1001)..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500"
+            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20"
           />
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 text-xs text-slate-400 font-semibold">
+          <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-semibold">
             <Filter className="w-3.5 h-3.5" />
             <span>Role:</span>
             <select
               value={roleFilter}
               onChange={e => setRoleFilter(e.target.value)}
-              className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
+              className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-blue-500"
             >
               <option value="ALL">All Roles</option>
               <option value="Admin">Admin</option>
@@ -204,12 +204,12 @@ export const Step2AgentManagement: React.FC = () => {
             </select>
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-slate-400 font-semibold">
+          <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-semibold">
             <span>Status:</span>
             <select
               value={statusFilter}
               onChange={e => setStatusFilter(e.target.value)}
-              className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
+              className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-blue-500"
             >
               <option value="ALL">All Statuses</option>
               <option value="Available">Available</option>
@@ -224,11 +224,11 @@ export const Step2AgentManagement: React.FC = () => {
       </div>
 
       {/* Agents Data Table */}
-      <div className="rounded-2xl bg-slate-900/80 border border-slate-800/80 overflow-hidden shadow-xl">
+      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-800 bg-slate-950/70 text-slate-400 uppercase text-[10px] tracking-wider font-bold">
+              <tr className="border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/70 text-slate-400 dark:text-slate-500 uppercase text-[10px] tracking-wider font-bold">
                 <th className="py-3 px-4">Agent Profile</th>
                 <th className="py-3 px-3">Role & Shift</th>
                 <th className="py-3 px-3">Live Status</th>
@@ -240,12 +240,12 @@ export const Step2AgentManagement: React.FC = () => {
                 <th className="py-3 px-4 text-right">Admin Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
               {filteredAgents.map(agent => (
                 <tr
                   key={agent.id}
-                  className={`hover:bg-slate-800/40 transition-colors ${
-                    agent.disabled ? 'opacity-50 bg-slate-950/40' : ''
+                  className={`hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors ${
+                    agent.disabled ? 'opacity-50 bg-slate-50/40' : ''
                   }`}
                 >
                   {/* Agent Profile */}
@@ -255,19 +255,19 @@ export const Step2AgentManagement: React.FC = () => {
                         <img
                           src={agent.avatar}
                           alt={agent.name}
-                          className="w-10 h-10 rounded-xl object-cover border border-slate-700"
+                          className="w-10 h-10 rounded-xl object-cover border border-slate-200 dark:border-slate-700"
                         />
                         {agent.disabled && (
-                          <span className="absolute -top-1 -right-1 w-3 h-3 bg-rose-500 rounded-full ring-2 ring-slate-900" />
+                          <span className="absolute -top-1 -right-1 w-3 h-3 bg-rose-500 rounded-full ring-2 ring-white dark:ring-slate-900" />
                         )}
                       </div>
                       <div>
-                        <div className="font-bold text-white text-sm">{agent.name}</div>
+                        <div className="font-bold text-slate-900 dark:text-white text-sm">{agent.name}</div>
                         <div className="flex items-center gap-1.5 mt-0.5">
-                          <span className="font-mono text-[10px] text-indigo-400 bg-indigo-500/10 px-1.5 py-0.5 rounded border border-indigo-500/20 font-bold">
+                          <span className="font-mono text-[10px] text-blue-700 dark:text-indigo-400 bg-blue-50 dark:bg-indigo-500/10 px-1.5 py-0.5 rounded border border-blue-200 dark:border-indigo-500/20 font-bold">
                             {agent.agentId}
                           </span>
-                          <span className="font-mono text-[10px] text-slate-400">
+                          <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
                             {agent.sipExtension}
                           </span>
                         </div>
@@ -277,17 +277,17 @@ export const Step2AgentManagement: React.FC = () => {
 
                   {/* Role & Shift */}
                   <td className="py-3.5 px-3">
-                    <span className="font-bold text-white px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-[11px] block w-max">
+                    <span className="font-semibold text-slate-700 dark:text-white px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] block w-max">
                       {agent.role}
                     </span>
-                    <span className="text-[11px] text-slate-400 block mt-1">{agent.shift}</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-1">{agent.shift}</span>
                   </td>
 
                   {/* Live Status */}
                   <td className="py-3.5 px-3">
                     <Badge status={agent.disabled ? 'Disabled' : agent.currentStatus} size="sm" />
                     {agent.currentBreakType && (
-                      <span className="text-[10px] text-amber-400 block mt-1 font-semibold">
+                      <span className="text-[10px] text-amber-600 dark:text-amber-400 block mt-1 font-semibold">
                         ({agent.currentBreakType} break)
                       </span>
                     )}
@@ -295,53 +295,53 @@ export const Step2AgentManagement: React.FC = () => {
 
                   {/* Campaign & Queue */}
                   <td className="py-3.5 px-3">
-                    <div className="font-semibold text-slate-200 truncate max-w-[180px]">
+                    <div className="font-semibold text-slate-800 dark:text-slate-200 truncate max-w-[180px]">
                       {agent.assignedCampaign}
                     </div>
-                    <div className="text-[11px] text-slate-400 mt-0.5 truncate max-w-[180px]">
-                      Queue: <span className="text-indigo-300">{agent.assignedQueue}</span>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate max-w-[180px]">
+                      Queue: <span className="text-blue-600 dark:text-indigo-300 font-medium">{agent.assignedQueue}</span>
                     </div>
                   </td>
 
                   {/* Login / Logout */}
                   <td className="py-3.5 px-3 text-center font-mono text-[11px]">
-                    <div className="text-emerald-400">In: {agent.loginTime || '--:--'}</div>
-                    <div className="text-slate-500">Out: {agent.logoutTime || 'Active'}</div>
+                    <div className="text-emerald-600 dark:text-emerald-400 font-medium">In: {agent.loginTime || '--:--'}</div>
+                    <div className="text-slate-400">Out: {agent.logoutTime || 'Active'}</div>
                   </td>
 
                   {/* Work Time */}
                   <td className="py-3.5 px-3 text-center text-[11px]">
-                    <div className="font-mono font-bold text-slate-200">
+                    <div className="font-mono font-bold text-slate-800 dark:text-slate-200">
                       {formatSecondsToWords(agent.activeWorkSeconds)}
                     </div>
-                    <div className="text-[10px] text-amber-400 mt-0.5">
+                    <div className="text-[10px] text-amber-600 dark:text-amber-400 mt-0.5">
                       Break: {formatSecondsToWords(agent.pauseSeconds)}
                     </div>
                   </td>
 
                   {/* Calls */}
                   <td className="py-3.5 px-3 text-center text-[11px]">
-                    <div className="font-bold text-white">{agent.totalCalls} Calls</div>
-                    <div className="text-[10px] text-slate-400">
-                      <span className="text-emerald-400">{agent.connectedCalls} Conn</span> |{' '}
-                      <span className="text-rose-400">{agent.missedCalls} Miss</span>
+                    <div className="font-bold text-slate-900 dark:text-white">{agent.totalCalls} Calls</div>
+                    <div className="text-[10px] text-slate-500">
+                      <span className="text-emerald-600 dark:text-emerald-400">{agent.connectedCalls} Conn</span> |{' '}
+                      <span className="text-rose-600 dark:text-rose-400">{agent.missedCalls} Miss</span>
                     </div>
                   </td>
 
                   {/* Quality / Score */}
                   <td className="py-3.5 px-3 text-center">
-                    <div className="inline-flex items-center gap-1 font-mono font-extrabold text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <div className="inline-flex items-center gap-1 font-mono font-bold text-xs px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20">
                       {agent.performanceScore}%
                     </div>
                   </td>
 
                   {/* Admin Actions */}
                   <td className="py-3.5 px-4 text-right">
-                    <div className="flex items-center justify-end gap-1.5">
+                    <div className="flex items-center justify-end gap-1">
                       {/* Edit */}
                       <button
                         onClick={() => openEditModal(agent)}
-                        className="p-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-300 hover:text-white transition-colors"
+                        className="p-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-blue-600 dark:bg-slate-800 dark:hover:bg-blue-600 dark:text-slate-300 dark:hover:text-white transition-colors"
                         title="Edit Agent Details"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
@@ -350,7 +350,7 @@ export const Step2AgentManagement: React.FC = () => {
                       {/* Assign Campaign/Queue */}
                       <button
                         onClick={() => openAssignModal(agent)}
-                        className="p-1.5 rounded-lg bg-slate-800 hover:bg-purple-600 text-slate-300 hover:text-white transition-colors"
+                        className="p-1.5 rounded-lg bg-slate-100 hover:bg-purple-50 text-slate-600 hover:text-purple-600 dark:bg-slate-800 dark:hover:bg-purple-600 dark:text-slate-300 dark:hover:text-white transition-colors"
                         title="Assign Campaign & Queue"
                       >
                         <Layers className="w-3.5 h-3.5" />
@@ -359,7 +359,7 @@ export const Step2AgentManagement: React.FC = () => {
                       {/* Change Role */}
                       <button
                         onClick={() => openRoleModal(agent)}
-                        className="p-1.5 rounded-lg bg-slate-800 hover:bg-amber-600 text-slate-300 hover:text-white transition-colors"
+                        className="p-1.5 rounded-lg bg-slate-100 hover:bg-amber-50 text-slate-600 hover:text-amber-600 dark:bg-slate-800 dark:hover:bg-amber-600 dark:text-slate-300 dark:hover:text-white transition-colors"
                         title="Change Role"
                       >
                         <Shield className="w-3.5 h-3.5" />
@@ -368,7 +368,7 @@ export const Step2AgentManagement: React.FC = () => {
                       {/* Reset Password */}
                       <button
                         onClick={() => resetAgentPassword(agent.id)}
-                        className="p-1.5 rounded-lg bg-slate-800 hover:bg-cyan-600 text-slate-300 hover:text-white transition-colors"
+                        className="p-1.5 rounded-lg bg-slate-100 hover:bg-sky-50 text-slate-600 hover:text-sky-600 dark:bg-slate-800 dark:hover:bg-cyan-600 dark:text-slate-300 dark:hover:text-white transition-colors"
                         title="Reset Password"
                       >
                         <Key className="w-3.5 h-3.5" />
@@ -379,8 +379,8 @@ export const Step2AgentManagement: React.FC = () => {
                         onClick={() => toggleAgentDisabled(agent.id)}
                         className={`p-1.5 rounded-lg transition-colors ${
                           agent.disabled
-                            ? 'bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white'
-                            : 'bg-slate-800 text-slate-300 hover:bg-rose-600 hover:text-white'
+                            ? 'bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white dark:bg-rose-500/20 dark:text-rose-400'
+                            : 'bg-slate-100 text-slate-600 hover:bg-rose-50 hover:text-rose-600 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-rose-600 dark:hover:text-white'
                         }`}
                         title={agent.disabled ? 'Enable Agent' : 'Disable Agent'}
                       >
@@ -405,46 +405,46 @@ export const Step2AgentManagement: React.FC = () => {
       >
         <form onSubmit={handleCreateAgent} className="space-y-4">
           <div>
-            <label className="text-xs font-semibold text-slate-300 mb-1 block">Full Name</label>
+            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 block">Full Name</label>
             <input
               type="text"
               required
               placeholder="e.g. Priya Sharma"
               value={formName}
               onChange={e => setFormName(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-indigo-500"
+              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white focus:bg-white focus:border-blue-500"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-slate-300 mb-1 block">Email</label>
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 block">Email</label>
               <input
                 type="email"
                 placeholder="priya.s@telecall.io"
                 value={formEmail}
                 onChange={e => setFormEmail(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-indigo-500"
+                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white focus:bg-white focus:border-blue-500"
               />
             </div>
             <div>
-              <label className="text-xs font-semibold text-slate-300 mb-1 block">SIP Extension</label>
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 block">SIP Extension</label>
               <input
                 type="text"
                 value={formSip}
                 onChange={e => setFormSip(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-indigo-500"
+                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white focus:bg-white focus:border-blue-500"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-slate-300 mb-1 block">Role</label>
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 block">Role</label>
               <select
                 value={formRole}
                 onChange={e => setFormRole(e.target.value as UserRole)}
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-indigo-500"
+                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white focus:bg-white focus:border-blue-500"
               >
                 <option value="Agent">Agent</option>
                 <option value="Team Leader">Team Leader</option>
@@ -454,11 +454,11 @@ export const Step2AgentManagement: React.FC = () => {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-300 mb-1 block">Shift</label>
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 block">Shift</label>
               <select
                 value={formShift}
                 onChange={e => setFormShift(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-indigo-500"
+                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white focus:bg-white focus:border-blue-500"
               >
                 <option value="Morning (08:00 - 17:00)">Morning (08:00 - 17:00)</option>
                 <option value="General (09:00 - 18:00)">General (09:00 - 18:00)</option>
@@ -470,11 +470,11 @@ export const Step2AgentManagement: React.FC = () => {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-slate-300 mb-1 block">Assign Campaign</label>
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 block">Assign Campaign</label>
               <select
                 value={formCampaignId}
                 onChange={e => setFormCampaignId(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-indigo-500"
+                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white focus:bg-white focus:border-blue-500"
               >
                 {campaigns.map(c => (
                   <option key={c.id} value={c.id}>
@@ -485,11 +485,11 @@ export const Step2AgentManagement: React.FC = () => {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-300 mb-1 block">Assign Queue</label>
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 block">Assign Queue</label>
               <select
                 value={formQueueId}
                 onChange={e => setFormQueueId(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-indigo-500"
+                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white focus:bg-white focus:border-blue-500"
               >
                 {queues.map(q => (
                   <option key={q.id} value={q.id}>
@@ -500,17 +500,17 @@ export const Step2AgentManagement: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex justify-end gap-3 pt-4 border-t border-slate-800">
+          <div className="flex justify-end gap-2.5 pt-4 border-t border-slate-100 dark:border-slate-800">
             <button
               type="button"
               onClick={() => setIsAddModalOpen(false)}
-              className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold"
+              className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold hover:bg-slate-200"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md shadow-indigo-600/30"
+              className="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs font-semibold shadow-xs"
             >
               Save Agent
             </button>
@@ -528,42 +528,42 @@ export const Step2AgentManagement: React.FC = () => {
       >
         <form onSubmit={handleUpdateAgent} className="space-y-4">
           <div>
-            <label className="text-xs font-semibold text-slate-300 mb-1 block">Full Name</label>
+            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 block">Full Name</label>
             <input
               type="text"
               required
               value={formName}
               onChange={e => setFormName(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-indigo-500"
+              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white focus:bg-white focus:border-blue-500"
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 mb-1 block">Email</label>
+            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 block">Email</label>
             <input
               type="email"
               value={formEmail}
               onChange={e => setFormEmail(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-indigo-500"
+              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white focus:bg-white focus:border-blue-500"
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 mb-1 block">SIP Extension</label>
+            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 block">SIP Extension</label>
             <input
               type="text"
               value={formSip}
               onChange={e => setFormSip(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-indigo-500"
+              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white focus:bg-white focus:border-blue-500"
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 mb-1 block">Shift Schedule</label>
+            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 block">Shift Schedule</label>
             <select
               value={formShift}
               onChange={e => setFormShift(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-indigo-500"
+              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white focus:bg-white focus:border-blue-500"
             >
               <option value="Morning (08:00 - 17:00)">Morning (08:00 - 17:00)</option>
               <option value="General (09:00 - 18:00)">General (09:00 - 18:00)</option>
@@ -572,17 +572,17 @@ export const Step2AgentManagement: React.FC = () => {
             </select>
           </div>
 
-          <div className="flex justify-end gap-3 pt-4 border-t border-slate-800">
+          <div className="flex justify-end gap-2.5 pt-4 border-t border-slate-100 dark:border-slate-800">
             <button
               type="button"
               onClick={() => setIsEditModalOpen(false)}
-              className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold"
+              className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold hover:bg-slate-200"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold"
+              className="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs font-semibold shadow-xs"
             >
               Update Agent
             </button>
@@ -599,11 +599,11 @@ export const Step2AgentManagement: React.FC = () => {
       >
         <div className="space-y-4">
           <div>
-            <label className="text-xs font-semibold text-slate-300 mb-1 block">Target Campaign</label>
+            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 block">Target Campaign</label>
             <select
               value={formCampaignId}
               onChange={e => setFormCampaignId(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-indigo-500"
+              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white focus:bg-white focus:border-blue-500"
             >
               {campaigns.map(c => (
                 <option key={c.id} value={c.id}>
@@ -614,11 +614,11 @@ export const Step2AgentManagement: React.FC = () => {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-300 mb-1 block">Target Queue</label>
+            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1 block">Target Queue</label>
             <select
               value={formQueueId}
               onChange={e => setFormQueueId(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-indigo-500"
+              className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white focus:bg-white focus:border-blue-500"
             >
               {queues.map(q => (
                 <option key={q.id} value={q.id}>
@@ -628,16 +628,16 @@ export const Step2AgentManagement: React.FC = () => {
             </select>
           </div>
 
-          <div className="flex justify-end gap-3 pt-4 border-t border-slate-800">
+          <div className="flex justify-end gap-2.5 pt-4 border-t border-slate-100 dark:border-slate-800">
             <button
               onClick={() => setIsAssignModalOpen(false)}
-              className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold"
+              className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-semibold hover:bg-slate-200"
             >
               Cancel
             </button>
             <button
               onClick={handleSaveAssignment}
-              className="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold"
+              className="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs font-semibold shadow-xs"
             >
               Save Assignment
             </button>
@@ -652,19 +652,19 @@ export const Step2AgentManagement: React.FC = () => {
         title={`Change Role: ${selectedAgent?.name}`}
         maxWidth="sm"
       >
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {(['Agent', 'Team Leader', 'Supervisor', 'Admin'] as UserRole[]).map(role => (
             <button
               key={role}
               onClick={() => handleSaveRole(role)}
               className={`w-full p-3 rounded-xl border flex items-center justify-between text-left transition-all ${
                 selectedAgent?.role === role
-                  ? 'bg-indigo-600/20 border-indigo-500 text-white font-bold'
-                  : 'bg-slate-800/60 border-slate-700 text-slate-300 hover:bg-slate-800'
+                  ? 'bg-blue-50 border-blue-500 text-blue-900 dark:bg-blue-600/20 dark:border-blue-500 dark:text-white font-bold'
+                  : 'bg-white dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
               }`}
             >
               <span>{role}</span>
-              {selectedAgent?.role === role && <Check className="w-4 h-4 text-indigo-400" />}
+              {selectedAgent?.role === role && <Check className="w-4 h-4 text-blue-600 dark:text-indigo-400" />}
             </button>
           ))}
         </div>
